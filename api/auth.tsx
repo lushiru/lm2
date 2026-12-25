@@ -155,3 +155,24 @@ export const cambiarPass = async (email: string, codigo: number, password: strin
     }
 
 }
+
+export const salir = async () => {
+
+    const url = `${process.env.EXPO_PUBLIC_API_URL}auth/saliendo`;
+    const token = await SecureStore.getItemAsync('session')
+
+    try {
+
+        const resultado = await axios.post(url, {}, {
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`,
+            }
+        })
+        return resultado.data
+
+    } catch (error: unknown) {
+        return errores(error);
+    }
+
+}

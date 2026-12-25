@@ -150,7 +150,7 @@ export default function Unatienda() {
             listaModificada.push(producto);
 
             // Cada 3 productos (índice 2, 5, 8...), insertamos un objeto tipo anuncio
-            if ((index + 1) % 1 === 0) {
+            if ((index + 1) % 2 === 0) {
                 listaModificada.push({
                     id: `ad-${index}`,
                     isAd: true,
@@ -315,6 +315,7 @@ const styles = StyleSheet.create({
     logo: {
         width: 40,  // Ajusta el ancho de tu logo
         height: 40,  // Ajusta el alto de tu logo
+        borderRadius: 12,
     },
     headerContainer: {
         flexDirection: "row",
@@ -452,5 +453,6 @@ const styles = StyleSheet.create({
         fontSize: 15,
         fontWeight: '500',
         color: '#555555',
+        padding: 10,
     },
 });

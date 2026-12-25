@@ -50,7 +50,7 @@ export default function Favoritas() {
             {favoritos && favoritos.map((item, index) => (
                 <View key={index} style={styles.container}>
                     <View style={styles.headerRow}>
-                        <Pressable
+                        <Pressable style={styles.logolink}
 
                             onPress={() => {
                                 router.replace({
@@ -67,6 +67,11 @@ export default function Favoritas() {
                                 });
                             }}
                         >
+                            <Image
+                                source={{ uri: `${process.env.EXPO_PUBLIC_PAGINA}uploads/${item.iduser}/${item.logo}` }}
+                                style={styles.image}
+                                cachePolicy="disk"
+                            />
                             <Text style={styles.itemnombre}>{item.nombretienda}</Text>
                         </Pressable>
                         <Pressable
@@ -80,11 +85,6 @@ export default function Favoritas() {
                         </Pressable>
                     </View>
                     <View style={styles.card}>
-                        <Image
-                            source={{ uri: `${process.env.EXPO_PUBLIC_PAGINA}uploads/${item.iduser}/${item.logo}` }}
-                            style={styles.image}
-                            cachePolicy="disk"
-                        />
                         <View style={styles.infoContainer}>
                             <Text style={styles.item2}>telefono: {item.telefono}</Text>
                             <Text style={styles.item2}>correo: {item.correo}</Text>
@@ -107,11 +107,11 @@ const styles = StyleSheet.create({
         flex: 1,
         // Aprovecha el color gris claro de fondo que configuramos globalmente en el paso anterior
         paddingHorizontal: 16,
+        paddingBottom: 30,
     },
     card: {
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
-        flexDirection: 'row', // Foto a la izquierda, textos a la derecha
         padding: 12,
         marginBottom: 16,
         position: 'relative',
@@ -131,14 +131,17 @@ const styles = StyleSheet.create({
     infoContainer: {
         flex: 1, // Obliga al contenedor a ocupar el espacio restante sin empujar el diseño
         marginLeft: 14,
-        justifyContent: 'center',
         paddingRight: 24, // Deja espacio libre para que el texto no choque con el corazón
+    },
+    logolink: {
+        flexDirection: 'row',
     },
     title: {
         fontSize: 24,
         fontWeight: 'bold',
         textAlign: 'center',
         paddingTop: 40,
+        paddingBottom: 20,
     },
     container2: {
         flexDirection: "column",

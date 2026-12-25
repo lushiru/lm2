@@ -72,7 +72,7 @@ export default function Editar() {
                     ToastAndroid.show("Error = " + response.message, ToastAndroid.LONG);
                 } else {
                     ToastAndroid.show("Producto editado exitosamente", ToastAndroid.LONG);
-                    router.back();
+                    router.replace("./producto");
                 }
             } catch (error) {
                 ToastAndroid.show("Error = " + error, ToastAndroid.LONG);
@@ -127,7 +127,7 @@ export default function Editar() {
                     ) : null}
                     <Button title="Actualizar" onPress={() => formik.handleSubmit()} disabled={formik.isSubmitting} />
                     <View style={{ height: 10 }} />
-                    <Button title="Cancelar" onPress={() => router.back()} />
+                    <Button title="Cancelar" onPress={() => router.replace("./producto")} />
                 </>
             ) : (
                 <Text>Cargando...</Text>

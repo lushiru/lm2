@@ -93,10 +93,10 @@ export default function Imagen() {
 
         if (resultado.status !== "error") {
             ToastAndroid.show("Exito = " + resultado.message, ToastAndroid.LONG);
-            router.back();
+            router.replace("./producto");
         } else {
             ToastAndroid.show("Error = " + resultado.message, ToastAndroid.LONG);
-            router.back();
+            router.replace("./producto");
         }
 
 
@@ -117,10 +117,10 @@ export default function Imagen() {
 
                             if (resultado.status !== "error") {
                                 ToastAndroid.show("Exito = " + resultado.message, ToastAndroid.LONG);
-                                router.back();
+                                router.replace("./producto");
                             } else {
                                 ToastAndroid.show("Error = " + resultado.message, ToastAndroid.LONG);
-                                router.back();
+                                router.replace("./producto");
                             }
 
                         } catch (error) {
@@ -151,7 +151,7 @@ export default function Imagen() {
                 {rutaimagen && <Image source={{ uri: rutaimagen + nombreimagen }} style={styles.image} />}
                 <Button title="Eliminar imagen" onPress={EliminarImagen} color="red" />
                 <View style={{ height: 10 }} />
-                <Button title="Cancelar" onPress={() => router.back()} />
+                <Button title="Cancelar" onPress={() => router.replace("./producto")} />
             </View>
         )
     );

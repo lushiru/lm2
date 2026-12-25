@@ -52,7 +52,7 @@ export default function Crear() {
                     ToastAndroid.show("Error = " + response.message, ToastAndroid.LONG);
                 } else {
                     ToastAndroid.show("Producto creado exitosamente", ToastAndroid.LONG);
-                    router.back();
+                    router.replace("./producto");
                 }
             } catch (error) {
                 ToastAndroid.show("Error = " + error, ToastAndroid.LONG);
@@ -109,7 +109,7 @@ export default function Crear() {
             ) : null}
             <Button title="Crear" onPress={() => formik.handleSubmit()} disabled={formik.isSubmitting} />
             <View style={{ height: 10 }} />
-            <Button title="Cancelar" onPress={() => router.back()} />
+            <Button title="Cancelar" onPress={() => router.replace("./producto")} />
         </KeyboardAvoidingView>
     );
 }
